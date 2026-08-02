@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TheCutie Cakes | Custom Cake Bakery Houston TX | Open 24 Hours</title>
+  <meta name="description" content="Houston's premier 24-hour custom cake bakery. Handcrafted celebration cakes, wedding cakes, birthday cakes, and artisan cupcakes made to order with organic ingredients.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  
+  <!-- CSS Styles -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- JavaScript -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- Loading Animation Overlay -->
+  <div id="loader" class="loader-overlay">
+    <div class="loader-content">
+      <div class="loader-cake">
+        <div class="loader-flame">✨</div>
+        <div class="loader-tier tier-3"></div>
+        <div class="loader-tier tier-2"></div>
+        <div class="loader-tier tier-1"></div>
+      </div>
+      <h2 class="loader-text">Frosted with Love...</h2>
+      <p class="loader-sub">Preparing Houston's sweetest experience</p>
+    </div>
+  </div>
+
+  <!-- Background Interactive Sprinkles Canvas -->
+  <canvas id="sprinkles-canvas"></canvas>
+
+  <!-- Celebratory Confetti Canvas Overlay -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar">
+    <div class="announcement-content">
+      <span>✨ <strong>OPEN 24 HOURS IN HOUSTON, TX</strong> &bull; Free Local Delivery on Orders Over $150 &bull; 🎀 Same-Day Express Custom Cakes Available!</span>
+      <button id="celebrate-btn" class="announcement-badge">🎉 Celebrate Now!</button>
+    </div>
+  </div>
+
+  <!-- Sticky Header Navigation -->
+  <header id="main-header" class="site-header">
+    <div class="header-container">
+      <a href="#hero" class="logo">
+        <span class="logo-icon">🎂</span>
+        <div class="logo-text">
+          <span class="brand-title">THECUTIE CAKES</span>
+          <span class="brand-tagline">HOUSTON &bull; EST. 2018</span>
+        </div>
+      </a>
+
+      <nav id="nav-menu" class="nav-links">
+        <a href="#celebrate" class="nav-item">Celebrate</a>
+        <a href="#story" class="nav-item">Our Story</a>
+        <a href="#creations" class="nav-item">Signature Cakes</a>
+        <a href="#custom-builder" class="nav-item">Cake Builder</a>
+        <a href="#before-after" class="nav-item">Sketch to Cake</a>
+        <a href="#gallery" class="nav-item">Gallery</a>
+        <a href="#reviews" class="nav-item">Reviews</a>
+        <a href="#faq" class="nav-item">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="status-pill" title="We are baking right now in Montrose, Houston!">
+          <span class="status-dot"></span>
+          <span class="status-text">Open 24/7</span>
+        </div>
+        <a href="#custom-builder" class="btn btn-primary nav-cta">
+          Order Custom Cake 🎂
+        </a>
+        <button id="menu-toggle" class="mobile-toggle" aria-label="Toggle Navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero-section">
+      <div class="hero-bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+      </div>
+
+      <div class="hero-container">
+        <div class="hero-text-content">
+          <div class="badge-pill">
+            <span class="badge-icon">👑</span> Houston's Premier Celebration Bakery
+          </div>
+          <h1 class="hero-headline">
+            Made to Celebrate.<br>
+            <span class="gradient-text">Crafted to Remember.</span>
+          </h1>
+          <p class="hero-subline">
+            Handcrafted 24/7 in Montrose, Houston with silky European butter, organic berries, and breathtaking hand-piped flair. Transforming your milestone moments into delicious showstoppers.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#creations" class="btn btn-primary btn-lg">
+              Explore Our Cakes 🍰
+            </a>
+            <a href="#custom-builder" class="btn btn-secondary btn-lg">
+              Order Custom Cake ✨
+            </a>
+          </div>
+
+          <div class="hero-proof-bar">
+            <div class="proof-avatars">
+              <span class="avatar" style="background-image: url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80')"></span>
+              <span class="avatar" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80')"></span>
+              <span class="avatar" style="background-image: url('https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80')"></span>
+              <span class="avatar avatar-more">+1.8k</span>
+            </div>
+            <div class="proof-text">
+              <div class="stars">⭐⭐⭐⭐⭐ <strong>4.9/5</strong></div>
+              <span>Over 12,500 Houston Celebrations Made Sweet</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual-wrapper">
+          <div class="cake-3d-stage">
+            <div id="hero-cake" class="rotating-cake-card">
+              <div class="cake-pedestal"></div>
+              <img src="https://images.unsplash.com/photo-1535141192574-5d4897c13136?auto=format&fit=crop&w=900&q=80" alt="Showstopper Custom Birthday Cake with macarons and floral accents" class="cake-hero-image" id="rotating-cake-img">
+              <div class="floating-tag tag-1">
+                <span class="tag-emoji">🌸</span> Fresh Edible Flowers
+              </div>
+              <div class="floating-tag tag-2">
+                <span class="tag-emoji">✨</span> 24k Gold Leaf Accents
+              </div>
+              <div class="floating-tag tag-3">
+                <span class="tag-emoji">🍰</span> Silky Swiss Buttercream
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Feature Bar -->
+      <div class="feature-strip">
+        <div class="feature-item">
+          <span class="feature-icon">🌙</span>
+          <div>
+            <strong>Open 24/7 Hours</strong>
+            <p>Midnight cake emergencies solved</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">🚚</span>
+          <div>
+            <strong>Houston Metro Delivery</strong>
+            <p>Refrigerated van to your doorstep</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">🎨</span>
+          <div>
+            <strong>100% Tailored Designs</strong>
+            <p>Your vision brought to life</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">🌿</span>
+          <div>
+            <strong>Dietary Friendly Options</strong>
+            <p>Gluten-Free, Vegan & Nut-Free available</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CELEBRATE SECTION -->
+    <section id="celebrate" class="section celebrate-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-subtitle">Every Occasion is Special</span>
+          <h2 class="section-title">What Are We Celebrating Today?</h2>
+          <p class="section-desc">Select your milestone event below to discover curated flavor combinations, decor styles, and layout inspirations.</p>
+        </div>
+
+        <div class="celebrate-grid">
+          <div class="celebrate-card active" data-event="birthdays">
+            <div class="celebrate-icon">🎈</div>
+            <h3>Birthdays</h3>
+            <p>From 1st Smash Cakes to milestone 50th extravaganzas. Confetti, drips & joy!</p>
+            <span class="celebrate-link">Explore Birthday Styles &rarr;</span>
+          </div>
+
+          <div class="celebrate-card" data-event="weddings">
+            <div class="celebrate-icon">💍</div>
+            <h3>Weddings</h3>
+            <p>Elegantly layered masterpieces decorated with fresh blooms, Lambeth piping & gold leaf.</p>
+            <span class="celebrate-link">Explore Wedding Styles &rarr;</span>
+          </div>
+
+          <div class="celebrate-card" data-event="babyshowers">
+            <div class="celebrate-icon">🧸</div>
+            <h3>Baby Showers</h3>
+            <p>Pastel dreamscapes, teddy bear toppers, gender reveals, and soft buttercreams.</p>
+            <span class="celebrate-link">Explore Baby Shower Styles &rarr;</span>
+          </div>
+
+          <div class="celebrate-card" data-event="anniversaries">
+            <div class="celebrate-icon">🥂</div>
+            <h3>Anniversaries</h3>
+            <p>Sophisticated multi-tier creations featuring champagne velvet and berry fillings.</p>
+            <span class="celebrate-link">Explore Anniversary Styles &rarr;</span>
+          </div>
+        </div>
+
+        <!-- Dynamic Celebrate Showcase Panel -->
+        <div id="celebrate-display" class="celebrate-display-box">
+          <div class="celebrate-display-grid">
+            <div class="celebrate-display-img">
+              <img id="celebrate-img" src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=80" alt="Birthday Celebration Cake">
+            </div>
+            <div class="celebrate-display-info">
+              <span id="celebrate-badge" class="mini-badge">Popular Choice</span>
+              <h3 id="celebrate-title">Milestone Birthday Showstoppers</h3>
+              <p id="celebrate-desc">Our signature birthday cakes are designed to steal the party spotlight. Filled with homemade vanilla bean whip, raspberry compote, and frosted in silky pastel buttercream with custom toppers.</p>
+              
+              <div class="celebrate-highlights">
+                <div class="highlight-pill">🍰 Popular Flavor: Strawberry Velvet & Champagne</div>
+                <div class="highlight-pill">⚡ Lead Time: 24-48 Hours Express</div>
+                <div class="highlight-pill">🎁 Included: Gift Packaging & Sparkler Candles</div>
+              </div>
+
+              <a href="#custom-builder" class="btn btn-primary margin-top">Design Your Birthday Cake Now &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUR STORY SECTION -->
+    <section id="story" class="section story-section">
+      <div class="container">
+        <div class="story-wrapper">
+          <div class="story-images">
+            <div class="story-img-main">
+              <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=800&q=80" alt="Master baker piping delicate buttercream frosting on a custom cake">
+              <div class="story-badge">
+                <span class="number">24/7</span>
+                <span class="label">Fresh Bake Guarantee</span>
+              </div>
+            </div>
+            <div class="story-img-sub">
+              <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=600&q=80" alt="Close up detail of cake frosting with delicate pearls">
+            </div>
+          </div>
+
+          <div class="story-content">
+            <span class="section-subtitle">Born in Montrose, Houston</span>
+            <h2 class="section-title">Where Passion Meets Buttercream Magic</h2>
+            <p class="story-lead">
+              At TheCutie Cakes, we believe every happy memory deserves a slice of perfection. Founded in Houston in 2018, we started with a single oven and a promise: never compromise on taste, beauty, or customer joy.
+            </p>
+            <p class="story-body">
+              Whether you need an elaborate 4-tier floral wedding cake or a 2 AM midnight birthday cake delivery, our master pastry team crafts every single cake layer from scratch using real French butter, organic Madagascar vanilla beans, and locally sourced Texas dairy.
+            </p>
+
+            <div class="story-pillars">
+              <div class="pillar">
+                <div class="pillar-icon">🧈</div>
+                <div>
+                  <h4>Pure European Butter</h4>
+                  <p>Never short-cuts or artificial oils. Only rich, silky natural buttercream.</p>
+                </div>
+              </div>
+              <div class="pillar">
+                <div class="pillar-icon">🎂</div>
+                <div>
+                  <h4>Artisan Sculpting</h4>
+                  <p>Hand-piped Lambeth borders, wafer paper flowers, and painted palette knife art.</p>
+                </div>
+              </div>
+            </div>
+
+            <a href="#creations" class="btn btn-secondary">Discover Our Signature Flavors &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIGNATURE CREATIONS GALLERY -->
+    <section id="creations" class="section creations-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-subtitle">Handcrafted Showstoppers</span>
+          <h2 class="section-title">Explore Our Signature Collection</h2>
+          <p class="section-desc">Each cake is a unique edible work of art. Browse our popular styles below or order a fully custom creation.</p>
+        </div>
+
+        <!-- Filter Navigation -->
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="all">All Cakes</button>
+          <button class="filter-btn" data-filter="birthday">Birthdays</button>
+          <button class="filter-btn" data-filter="wedding">Weddings</button>
+          <button class="filter-btn" data-filter="special">Special Occasions</button>
+          <button class="filter-btn" data-filter="cupcakes">Mini & Cupcakes</button>
+        </div>
+
+        <!-- Cake Cards Grid -->
+        <div class="creations-grid">
+          
+          <!-- Cake 1 -->
+          <div class="creation-card" data-category="birthday">
+            <div class="creation-image-box">
+              <img src="https://images.unsplash.com/photo-1535141192574-5d4897c13136?auto=format&fit=crop&w=700&q=80" alt="The Pastel Dreamscape Cake">
+              <span class="card-badge">Bestseller</span>
+              <button class="quick-view-btn" data-id="cake-1">Quick Preview 👁️</button>
+            </div>
+            <div class="creation-details">
+              <div class="creation-meta">
+                <span class="creation-cat">Birthday Special</span>
+                <span class="creation-price">From $95</span>
+              </div>
+              <h3 class="creation-title">The Pastel Dreamscape</h3>
+              <p class="creation-flavors">Vanilla Buttercream &bull; Strawberry Compote &bull; Macaron Crown</p>
+              <div class="creation-footer">
+                <span>Serves 12-15 Slices</span>
+                <button class="btn-sm-order" onclick="openBuilderWith('The Pastel Dreamscape')">Order This Style</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cake 2 -->
+          <div class="creation-card" data-category="wedding">
+            <div class="creation-image-box">
+              <img src="https://images.unsplash.com/photo-1562440499-64c9a111f713?auto=format&fit=crop&w=700&q=80" alt="Botanical Romance Wedding Cake">
+              <span class="card-badge badge-gold">Wedding Luxe</span>
+              <button class="quick-view-btn" data-id="cake-2">Quick Preview 👁️</button>
+            </div>
+            <div class="creation-details">
+              <div class="creation-meta">
+                <span class="creation-cat">Grand Wedding</span>
+                <span class="creation-price">From $280</span>
+              </div>
+              <h3 class="creation-title">Botanical Romance</h3>
+              <p class="creation-flavors">Champagne Velvet &bull; Lemon Curd &bull; Fresh Peonies</p>
+              <div class="creation-footer">
+                <span>Serves 40-50 Slices</span>
+                <button class="btn-sm-order" onclick="openBuilderWith('Botanical Romance')">Order This Style</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cake 3 -->
+          <div class="creation-card" data-category="birthday">
+            <div class="creation-image-box">
+              <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=80" alt="Velvet Chocolate Euphoria">
+              <button class="quick-view-btn" data-id="cake-3">Quick Preview 👁️</button>
+            </div>
+            <div class="creation-details">
+              <div class="creation-meta">
+                <span class="creation-cat">Decadent Chocolate</span>
+                <span class="creation-price">From $110</span>
+              </div>
+              <h3 class="creation-title">Velvet Chocolate Euphoria</h3>
+              <p class="creation-flavors">Belgian Chocolate Fudge &bull; Salted Caramel Drip &bull; Gold Leaf</p>
+              <div class="creation-footer">
+                <span>Serves 15-18 Slices</span>
+                <button class="btn-sm-order" onclick="openBuilderWith('Velvet Chocolate Euphoria')">Order This Style</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cake 4 -->
+          <div class="creation-card" data-category="special">
+            <div class="creation-image-box">
+              <img src="https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=700&q=80" alt="Vintage Lambeth Heart Cake">
+              <span class="card-badge">Trending</span>
+              <button class="quick-view-btn" data-id="cake-4">Quick Preview 👁️</button>
+            </div>
+            <div class="creation-details">
+              <div class="creation-meta">
+                <span class="creation-cat">Vintage Coquette</span>
+                <span class="creation-price">From $85</span>
+              </div>
+              <h3 class="creation-title">Lambeth Vintage Heart</h3>
+              <p class="creation-flavors">Red Velvet &bull; Cream Cheese &bull; Hand-Piped Ruffles</p>
+              <div class="creation-footer">
+                <span>Serves 10-12 Slices</span>
+                <button class="btn-sm-order" onclick="openBuilderWith('Lambeth Vintage Heart')">Order This Style</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cake 5 -->
+          <div class="creation-card" data-category="cupcakes">
+            <div class="creation-image-box">
+              <img src="https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?auto=format&fit=crop&w=700&q=80" alt="Cupcake Blossom Tower">
+              <button class="quick-view-btn" data-id="cake-5">Quick Preview 👁️</button>
+            </div>
+            <div class="creation-details">
+              <div class="creation-meta">
+                <span class="creation-cat">Party Treats</span>
+                <span class="creation-price">From $48 / Dozen</span>
+              </div>
+              <h3 class="creation-title">Blossom Cupcake Tower</h3>
+              <p class="creation-flavors">Assorted Pistachio Rose &bull; Vanilla Berry &bull; Dulce de Leche</p>
+              <div class="creation-footer">
+                <span>12 Deluxe Cupcakes</span>
+                <button class="btn-sm-order" onclick="openBuilderWith('Blossom Cupcake Tower')">Order This Style</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cake 6 -->
+          <div class="creation-card" data-category="special">
+            <div class="creation-image-box">
+              <img src="https://images.unsplash.com/photo-1542826438-bd32f43d626f?auto=format&fit=crop&w=700&q=80" alt="Confetti Celebration Explosion">
+              <button class="quick-view-btn" data-id="cake-6">Quick Preview 👁️</button>
+            </div>
+            <div class="creation-details">
+              <div class="creation-meta">
+                <span class="creation-cat">Fun & Playful</span>
+                <span class="creation-price">From $90</span>
+              </div>
+              <h3 class="creation-title">Confetti Celebration Explosion</h3>
+              <p class="creation-flavors">Funfetti Sponge &bull; Marshmallow Buttercream &bull; Sprinkles</p>
+              <div class="creation-footer">
+                <span>Serves 12-16 Slices</span>
+                <button class="btn-sm-order" onclick="openBuilderWith('Confetti Celebration Explosion')">Order This Style</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- BEFORE & AFTER SKETCH SLIDER -->
+    <section id="before-after" class="section comparison-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-subtitle">Your Vision, Made Edible</span>
+          <h2 class="section-title">From Sketch to Showstopper</h2>
+          <p class="section-desc">Drag the interactive slider below to see how our Houston cake artisans turn concept drawings into jaw-dropping celebration cakes.</p>
+        </div>
+
+        <div class="comparison-slider-container">
+          <div id="before-after-box" class="comparison-box">
+            <!-- Sketch / Render Image (Left) -->
+            <div class="img-before">
+              <div class="before-label">1. Dream Sketch</div>
+              <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1000&q=80" alt="Design sketch preview of floral tier cake">
+            </div>
+            
+            <!-- Final Cake Image (Right) -->
+            <div id="img-after" class="img-after">
+              <div class="after-label">2. Baked Showstopper ✨</div>
+              <img src="https://images.unsplash.com/photo-1535141192574-5d4897c13136?auto=format&fit=crop&w=1000&q=80" alt="Final custom cake baked with buttercream and flowers">
+            </div>
+
+            <!-- Drag handle -->
+            <div id="slider-handle" class="slider-handle">
+              <div class="handle-line"></div>
+              <div class="handle-circle">↔</div>
+              <div class="handle-line"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="comparison-footer text-center">
+          <p>Got a photo, mood board, or napkin sketch? Send it over in our custom cake builder!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE CUSTOM CAKE BUILDER & ESTIMATOR -->
+    <section id="custom-builder" class="section builder-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-subtitle">Interactive Design Studio</span>
+          <h2 class="section-title">Build Your Custom Dream Cake</h2>
+          <p class="section-desc">Configure your tiers, choose your favorite flavors, select toppings, and get an instant custom quote in seconds!</p>
+        </div>
+
+        <div class="builder-layout">
+          <!-- Step Form Controls -->
+          <div class="builder-controls">
+            
+            <!-- Step 1: Size & Tiers -->
+            <div class="builder-step">
+              <div class="step-header">
+                <span class="step-num">1</span>
+                <h3>Select Cake Size & Tiers</h3>
+              </div>
+              <div class="option-grid" id="tier-options">
+                <label class="option-card active" data-price="65" data-tiers="1 Tier Bento (6&quot; - Serves 6-8)">
+                  <input type="radio" name="tiers" value="65" checked>
+                  <div class="opt-icon">🎂</div>
+                  <div class="opt-text">
+                    <strong>1-Tier Bento (6")</strong>
+                    <span>Serves 6-8 Slices &bull; $65</span>
+                  </div>
+                </label>
+                <label class="option-card" data-price="95" data-tiers="1 Tier Classic (8&quot; - Serves 12-16)">
+                  <input type="radio" name="tiers" value="95">
+                  <div class="opt-icon">🎂</div>
+                  <div class="opt-text">
+                    <strong>1-Tier Classic (8")</strong>
+                    <span>Serves 12-16 Slices &bull; $95</span>
+                  </div>
+                </label>
+                <label class="option-card" data-price="180" data-tiers="2 Tier Celebration (Serves 25-30)">
+                  <input type="radio" name="tiers" value="180">
+                  <div class="opt-icon">🏰</div>
+                  <div class="opt-text">
+                    <strong>2-Tier Celebration</strong>
+                    <span>Serves 25-30 Slices &bull; $180</span>
+                  </div>
+                </label>
+                <label class="option-card" data-price="320" data-tiers="3 Tier Grand Wedding (Serves 50-60)">
+                  <input type="radio" name="tiers" value="320">
+                  <div class="opt-icon">👑</div>
+                  <div class="opt-text">
+                    <strong>3-Tier Grand Luxe</strong>
+                    <span>Serves 50-60 Slices &bull; $320</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Step 2: Sponge & Flavor -->
+            <div class="builder-step">
+              <div class="step-header">
+                <span class="step-num">2</span>
+                <h3>Pick Signature Sponge & Filling</h3>
+              </div>
+              <div class="option-grid" id="flavor-options">
+                <label class="option-card active" data-flavor="Strawberry Champagne Velvet">
+                  <input type="radio" name="flavor" value="Strawberry Champagne Velvet" checked>
+                  <div class="opt-icon">🍓</div>
+                  <div class="opt-text">
+                    <strong>Strawberry Champagne</strong>
+                    <span>Real strawberries & prosecco sponge</span>
+                  </div>
+                </label>
+                <label class="option-card" data-flavor="Madagascar Vanilla Bean & Berry">
+                  <input type="radio" name="flavor" value="Madagascar Vanilla Bean & Berry">
+                  <div class="opt-icon">🍦</div>
+                  <div class="opt-text">
+                    <strong>Madagascar Vanilla Bean</strong>
+                    <span>Classic organic vanilla & wild raspberries</span>
+                  </div>
+                </label>
+                <label class="option-card" data-flavor="Dark Belgian Chocolate Salted Caramel">
+                  <input type="radio" name="flavor" value="Dark Belgian Chocolate Salted Caramel">
+                  <div class="opt-icon">🍫</div>
+                  <div class="opt-text">
+                    <strong>Belgian Dark Fudge</strong>
+                    <span>70% dark fudge & sea salt caramel</span>
+                  </div>
+                </label>
+                <label class="option-card" data-flavor="Pistachio Rosewater & Honey">
+                  <input type="radio" name="flavor" value="Pistachio Rosewater & Honey">
+                  <div class="opt-icon">🌱</div>
+                  <div class="opt-text">
+                    <strong>Pistachio Rosewater</strong>
+                    <span>Crushed pistachios & subtle rose elixir</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Step 3: Decor & Toppings -->
+            <div class="builder-step">
+              <div class="step-header">
+                <span class="step-num">3</span>
+                <h3>Add Deluxe Accents (Select Any)</h3>
+              </div>
+              <div class="toppings-grid" id="topping-options">
+                <label class="checkbox-card" data-add="15" data-name="Fresh Organic Edible Flowers">
+                  <input type="checkbox" name="toppings" value="15">
+                  <span>🌸 Fresh Edible Flowers (+$15)</span>
+                </label>
+                <label class="checkbox-card" data-add="12" data-name="24k Gold Leaf Flakes">
+                  <input type="checkbox" name="toppings" value="12">
+                  <span>✨ 24k Gold Leaf (+$12)</span>
+                </label>
+                <label class="checkbox-card" data-add="18" data-name="French Macaron Cascade (6 Pcs)">
+                  <input type="checkbox" name="toppings" value="18">
+                  <span>🧁 Macaron Cascade (+$18)</span>
+                </label>
+                <label class="checkbox-card" data-add="10" data-name="Custom Acrylic Cake Topper">
+                  <input type="checkbox" name="toppings" value="10">
+                  <span>🏷️ Acrylic Name Topper (+$10)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Step 4: Event Details -->
+            <div class="builder-step">
+              <div class="step-header">
+                <span class="step-num">4</span>
+                <h3>Event Date & Delivery</h3>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="event-date">Event Date:</label>
+                  <input type="date" id="event-date" class="form-input" required>
+                </div>
+                <div class="form-group">
+                  <label for="fulfillment">Fulfillment Type:</label>
+                  <select id="fulfillment" class="form-input">
+                    <option value="pickup">Bakery Pickup (Montrose Houston - Free)</option>
+                    <option value="delivery">Houston Metro Delivery (+$25)</option>
+                    <option value="express">24/7 Midnight Express Delivery (+$45)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="custom-notes">Special Requests / Colors / Text on Cake:</label>
+                <textarea id="custom-notes" class="form-input" rows="2" placeholder="e.g. Please make buttercream pastel lavender with 'Happy 30th Maya!' in gold script..."></textarea>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Live Price Summary Card -->
+          <div class="builder-summary-sticky">
+            <div class="summary-card">
+              <div class="summary-header">
+                <h3>Order Estimate</h3>
+                <span class="summary-badge">Live Calculator</span>
+              </div>
+
+              <div class="summary-cake-preview">
+                <div class="mini-cake-illustration" id="mini-cake-visual">
+                  <span class="mini-candle">🕯️</span>
+                  <div class="mini-tier tier-top"></div>
+                  <div class="mini-tier tier-bottom"></div>
+                </div>
+                <h4 id="summary-cake-name">1-Tier Bento Cake</h4>
+              </div>
+
+              <div class="summary-breakdown">
+                <div class="breakdown-line">
+                  <span>Selected Size:</span>
+                  <strong id="summary-size">1-Tier Bento</strong>
+                </div>
+                <div class="breakdown-line">
+                  <span>Flavor:</span>
+                  <strong id="summary-flavor">Strawberry Champagne</strong>
+                </div>
+                <div class="breakdown-line">
+                  <span>Accents:</span>
+                  <strong id="summary-accents">None Selected</strong>
+                </div>
+                <div class="breakdown-line">
+                  <span>Fulfillment:</span>
+                  <strong id="summary-fulfillment">Bakery Pickup</strong>
+                </div>
+              </div>
+
+              <div class="summary-price-box">
+                <span class="price-label">Estimated Total:</span>
+                <span id="total-price" class="price-amount">$65.00</span>
+              </div>
+
+              <button id="submit-order-btn" class="btn btn-primary btn-block">
+                Request Order Availability 🎉
+              </button>
+              <p class="summary-note">🔒 No payment charged now. Our Houston team responds within 1 hour 24/7!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLAVOR MATRIX / TASTING ROOM -->
+    <section class="section flavor-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-subtitle">Gourmet Taste Profiles</span>
+          <h2 class="section-title">The Flavor Tasting Menu</h2>
+          <p class="section-desc">We combine airy sponges, house-made fruit jams, and velvety Swiss meringue buttercream.</p>
+        </div>
+
+        <div class="flavor-grid">
+          <div class="flavor-card">
+            <div class="flavor-head">
+              <span class="flavor-emoji">🍓</span>
+              <div>
+                <h3>Strawberry Champagne</h3>
+                <span class="flavor-tag">Fan Favorite</span>
+              </div>
+            </div>
+            <p>Moist vanilla bean sponge soaked in vintage sparkling wine syrup, layered with fresh Texas strawberries and champagne mousse.</p>
+            <div class="sweetness-bar">
+              <span>Sweetness level:</span>
+              <div class="bar"><div class="fill" style="width: 65%;"></div></div>
+            </div>
+          </div>
+
+          <div class="flavor-card">
+            <div class="flavor-head">
+              <span class="flavor-emoji">🍫</span>
+              <div>
+                <h3>Salted Caramel Dark Fudge</h3>
+                <span class="flavor-tag">Decadent</span>
+              </div>
+            </div>
+            <p>70% Valrhona dark chocolate cake with layers of gooey slow-cooked sea salt caramel and silky cocoa buttercream.</p>
+            <div class="sweetness-bar">
+              <span>Sweetness level:</span>
+              <div class="bar"><div class="fill" style="width: 80%;"></div></div>
+            </div>
+          </div>
+
+          <div class="flavor-card">
+            <div class="flavor-head">
+              <span class="flavor-emoji">🍋</span>
+              <div>
+                <h3>Lemon Lavender Bliss</h3>
+                <span class="flavor-tag">Refreshing</span>
+              </div>
+            </div>
+            <p>Zesty Meyer lemon sponge infused with organic culinary lavender, layered with tart homemade lemon curd and fluffy white chocolate whip.</p>
+            <div class="sweetness-bar">
+              <span>Sweetness level:</span>
+              <div class="bar"><div class="fill" style="width: 50%;"></div></div>
+            </div>
+          </div>
+
+          <div class="flavor-card">
+            <div class="flavor-head">
+              <span class="flavor-emoji">🌱</span>
+              <div>
+                <h3>Pistachio Rosewater</h3>
+                <span class="flavor-tag">Artisan</span>
+              </div>
+            </div>
+            <p>Sicilian pistachio nut sponge infused with delicate organic rosewater elixir and layered with whipped cardamom cream.</p>
+            <div class="sweetness-bar">
+              <span>Sweetness level:</span>
+              <div class="bar"><div class="fill" style="width: 55%;"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section id="gallery" class="section gallery-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-subtitle">Real Celebrations in Houston</span>
+          <h2 class="section-title">The Celebration Wall</h2>
+          <p class="section-desc">Snapshots of real joy, custom cakes, and birthday smiles from our wonderful clients.</p>
+        </div>
+
+        <div class="bento-gallery">
+          <div class="bento-item bento-large">
+            <img src="https://images.unsplash.com/photo-1535141192574-5d4897c13136?auto=format&fit=crop&w=800&q=80" alt="3-Tier Floral Wedding Cake">
+            <div class="bento-overlay">
+              <span>Wedding Day Magic in Heights, Houston</span>
+            </div>
+          </div>
+          <div class="bento-item">
+            <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=600&q=80" alt="Cupcake Details">
+            <div class="bento-overlay">
+              <span>Hand-Piped Floral Swirls</span>
+            </div>
+          </div>
+          <div class="bento-item">
+            <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=600&q=80" alt="Birthday Party Moments">
+            <div class="bento-overlay">
+              <span>Sophia's 5th Birthday Smash Cake</span>
+            </div>
+          </div>
+          <div class="bento-item">
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80" alt="Chocolate Macaron Drip Cake">
+            <div class="bento-overlay">
+              <span>24k Gold Drip Cake</span>
+            </div>
+          </div>
+          <div class="bento-item bento-wide">
+            <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=900&q=80" alt="Happy Birthday Table Setup">
+            <div class="bento-overlay">
+              <span>Surprise Midnight Delivery in River Oaks</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section id="reviews" class="section reviews-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-subtitle">Loved by Houstonians</span>
+          <h2 class="section-title">Sweet Words From Happy Hearts</h2>
+        </div>
+
+        <div class="testimonials-slider">
+          <div class="testimonial-card">
+            <div class="test-stars">⭐⭐⭐⭐⭐</div>
+            <p class="test-text">"I needed a custom 30th birthday cake at 1 AM because another bakery cancelled last minute. TheCutie Cakes delivered a flawless 2-tier masterpiece to my party in Montrose by 10 AM! Not only was it drop-dead gorgeous, but the Strawberry Champagne flavor blew everyone away!"</p>
+            <div class="test-author">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="Customer Jessica M.">
+              <div>
+                <strong>Jessica M.</strong>
+                <span>Montrose, Houston &bull; Birthday Cake</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="test-stars">⭐⭐⭐⭐⭐</div>
+            <p class="test-text">"Our wedding cake was the talk of the night! We sent them a rough Pinterest sketch and they turned it into a 4-tier botanical dream. The gluten-free tiers tasted just as fluffy and delicious as the standard ones."</p>
+            <div class="test-author">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80" alt="Customer Marcus & Elena">
+              <div>
+                <strong>Marcus & Elena V.</strong>
+                <span>The Heights, Houston &bull; Wedding Cake</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="test-stars">⭐⭐⭐⭐⭐</div>
+            <p class="test-text">"The Lambeth heart cake I ordered for my sister's baby shower was literally a work of art. The Swiss buttercream is so light, not sickeningly sweet like grocery stores. Best cake bakery in Texas!"</p>
+            <div class="test-author">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80" alt="Customer Chloe R.">
+              <div>
+                <strong>Chloe R.</strong>
+                <span>Katy, Texas &bull; Baby Shower Cake</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="faq" class="section faq-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-subtitle">Got Questions?</span>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq-accordion">
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Are you really open 24 hours a day in Houston?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Yes! Our Montrose kitchen operates 24/7. Whether you want to pick up an order at midnight or request urgent 24/7 express delivery in Houston Metro, our bakers are always at work crafting fresh cakes.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>How far in advance should I order my custom cake?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>For standard custom cakes, we recommend 48-72 hours notice. However, we keep express cake bases ready 24/7 for last-minute same-day orders! Wedding and grand multi-tier cakes should ideally be booked 2-4 weeks ahead.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Do you offer gluten-free, vegan, or nut-free options?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Absolutely! We have dedicated gluten-free baking equipment and offer delicious vegan sponges and nut-free flavor profiles. You can select your dietary preferences in our online builder or order form.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Where do you deliver in Houston?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>We deliver across all Houston neighborhoods including Montrose, River Oaks, The Heights, Downtown, Medical Center, Memorial, Sugar Land, Katy, Cypress, and The Woodlands in temperature-controlled vans.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Quick Preview Modal -->
+  <div id="preview-modal" class="modal-backdrop">
+    <div class="modal-content">
+      <button id="close-modal" class="modal-close">&times;</button>
+      <div id="modal-body" class="modal-body-grid">
+        <!-- Injected via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Success Modal -->
+  <div id="success-modal" class="modal-backdrop">
+    <div class="modal-content text-center">
+      <div class="success-icon">🎉</div>
+      <h2 class="modal-title">Celebration Request Received!</h2>
+      <p>Thank you for choosing <strong>TheCutie Cakes</strong>! Our Houston baking team has received your custom inquiry and will reach out via call/text within 1 hour to confirm your design details.</p>
+      <div class="success-details-box" id="success-summary-box">
+        <!-- Details injected via script -->
+      </div>
+      <button id="close-success-btn" class="btn btn-primary margin-top">Close & Back to Cakes 🍰</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+            <span class="logo-icon">🎂</span>
+            <span class="brand-title">THECUTIE CAKES</span>
+          </div>
+          <p>Houston's favorite 24-hour custom cake bakery. Bringing joy, beauty, and incredible flavors to every milestone.</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Instagram">📸</a>
+            <a href="#" aria-label="TikTok">🎵</a>
+            <a href="#" aria-label="Facebook">📘</a>
+            <a href="#" aria-label="Pinterest">📌</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Visit Our Kitchen</h4>
+          <p>📍 1402 Montrose Blvd<br>Houston, TX 77006</p>
+          <p>⏰ Open 24 Hours / 7 Days a Week</p>
+          <p>📞 Order Hotline: (713) 555-CUTIE</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#celebrate">Celebration Styles</a></li>
+            <li><a href="#creations">Signature Cakes</a></li>
+            <li><a href="#custom-builder">Custom Cake Builder</a></li>
+            <li><a href="#before-after">Sketch to Cake</a></li>
+            <li><a href="#faq">FAQ & Delivery</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Sweet VIP Perks</h4>
+          <p>Subscribe to receive a free birthday cupcake voucher and secret seasonal menu previews!</p>
+          <form id="newsletter-form" class="newsletter-form" onsubmit="event.preventDefault(); alert('🎉 Welcome to TheCutie VIP Club! Check your inbox for your cupcake voucher.');">
+            <input type="email" placeholder="Enter your email" required class="form-input">
+            <button type="submit" class="btn btn-primary">Join Club ✨</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom text-center">
+        <p>&copy; 2026 TheCutie Cakes Houston, Texas. All Rights Reserved. Crafted with love & Swiss Buttercream.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
